@@ -1,7 +1,10 @@
 ﻿const TOTAL_ROUNDS = 5;
 const MIN_DELAY = 1200;
 const MAX_DELAY = 4200;
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = window.REACTION_RUSH_API_URL ||
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+        ? "http://127.0.0.1:8000"
+        : "/api");
 
 const panel = document.getElementById("gamePanel");
 const gameButton = document.getElementById("gameButton");
@@ -370,6 +373,7 @@ renderBest();
 challengeBanner.classList.add("hidden");
 loadLeaderboard();
 loadIncomingChallenge();
+
 
 
 
