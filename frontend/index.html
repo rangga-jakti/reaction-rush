@@ -1,0 +1,113 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reaction Rush - test your reaction speed and climb the leaderboard.">
+  <title>Reaction Rush &#9889;</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">REACTION RUSH</p>
+        <h1>How fast are you?</h1>
+      </div>
+      <div class="best-box">
+        <span>BEST</span>
+        <strong id="bestTime">&#8212;</strong>
+      </div>
+    </header>
+
+    <nav class="mode-switch" aria-label="Game mode">
+      <button id="globalMode" class="mode-button active" type="button">&#127757; GLOBAL</button>
+      <button id="dailyMode" class="mode-button" type="button">&#128293; TODAY</button>
+    </nav>
+
+    <section id="challengeBanner" class="challenge-banner">
+      <div>
+        <p class="eyebrow">TODAY'S CHALLENGE</p>
+        <strong id="challengeTitle">Same challenge for everyone.</strong>
+      </div>
+      <span id="challengeDate">&#8212;</span>
+    </section>
+
+    <section id="incomingChallenge" class="incoming-challenge hidden">
+      <div>
+        <p class="eyebrow">&#9876;&#65039; FRIEND CHALLENGE</p>
+        <h2 id="incomingTitle">Can you beat them?</h2>
+        <p id="incomingMeta"></p>
+      </div>
+      <button id="acceptChallengeButton" class="primary-button" type="button">ACCEPT CHALLENGE</button>
+    </section>
+
+    <section id="gamePanel" class="game-panel state-ready" aria-live="polite">
+      <div class="round">
+        <span>ROUND</span>
+        <strong id="roundText">1 / 5</strong>
+      </div>
+
+      <div id="startArea" class="start-area">
+        <label for="username">PLAYER NAME</label>
+        <div class="name-row">
+          <input id="username" maxlength="20" autocomplete="nickname" placeholder="Enter a name" value="Player">
+          <button id="newPlayerButton" class="secondary-button" type="button" title="Create a new player identity">NEW PLAYER</button>
+        </div>
+        <p class="identity-note">Your player identity is saved on this browser.</p>
+      </div>
+
+      <button id="gameButton" class="game-button" type="button">
+        <span id="buttonText">START</span>
+        <small id="buttonHint">5 rounds &middot; fastest average wins</small>
+      </button>
+
+      <p id="statusText" class="status">Press START when you're ready.</p>
+    </section>
+
+    <section id="resultPanel" class="result-panel hidden">
+      <p class="eyebrow">RESULT</p>
+      <div class="result-time" id="resultTime">&#8212;</div>
+      <p id="resultMessage">Your average reaction time.</p>
+
+      <div class="stats">
+        <div><span>Average</span><strong id="avgStat">&#8212;</strong></div>
+        <div><span>Fastest</span><strong id="fastStat">&#8212;</strong></div>
+        <div><span>Rounds</span><strong id="roundStat">&#8212;</strong></div>
+      </div>
+
+      <p id="submitStatus" class="submit-status"></p>
+      <p id="rankMessage" class="rank-message"></p>
+      <div class="result-actions">
+        <button id="challengeButton" class="secondary-button result-action" type="button">&#9876;&#65039; CHALLENGE A FRIEND</button>
+        <button id="shareButton" class="secondary-button result-action" type="button">&#8599; SHARE RESULT</button>
+      </div>
+      <button id="againButton" class="primary-button" type="button">PLAY AGAIN</button>
+    </section>
+
+    <section class="leaderboard">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" id="leaderboardEyebrow">GLOBAL</p>
+          <h2 id="leaderboardTitle">Leaderboard</h2>
+        </div>
+        <span id="leaderboardStatus">Loading...</span>
+      </div>
+      <ol id="leaderboardList" class="leaderboard-list"></ol>
+    </section>
+
+    <footer>
+      <span>&#9889; Beat your best.</span>
+      <span>&#127942; Climb the board.</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
